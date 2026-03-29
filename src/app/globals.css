@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F5F5F5;
+  --foreground: #212121;
+  --sub-text: #757575;
+  --accent-orange: #F85606;
+  --accent-orange-hover: #E04D05;
+  --border-grey: #EEEEEE;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sub-text: var(--sub-text);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-orange-hover: var(--accent-orange-hover);
+  --color-border-grey: var(--border-grey);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .card-clean {
+    @apply bg-white border border-gray-100 rounded-lg overflow-hidden;
+  }
+  
+  .btn-orange {
+    @apply bg-accent-orange text-white font-bold py-2.5 px-4 rounded-lg hover:bg-accent-orange-hover transition-colors duration-300;
+  }
+  
+  .btn-outline {
+    @apply bg-white text-foreground font-bold py-2.5 px-4 border border-foreground rounded-lg hover:bg-gray-50 transition-colors duration-300;
+  }
+
+  .section-title {
+    @apply text-xl md:text-2xl font-black text-center my-6 md:my-10 uppercase tracking-tight text-foreground;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
