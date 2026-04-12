@@ -34,7 +34,7 @@ interface Order {
   status: "pending" | "delivered" | "shipped" | "processing" | "cancelled";
   timestamp?: number;
   totalPrice?: number;
-  items?: any[];
+  items?: unknown[];
 }
 
 interface Address {
@@ -53,7 +53,7 @@ interface ProfileData {
 }
 
 interface CustomerDashboardProps {
-  user: any;
+  user: { uid: string; email?: string | null; displayName?: string | null } | null;
   logout: () => void;
 }
 
@@ -170,6 +170,7 @@ const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ user, logout }) =
   };
 
   const deleteAddress = async (id: string) => {
+    if (!user?.uid) return;
     if (confirm("আপনি কি এই ঠিকানাটি মুছে ফেলতে চান?")) {
       await remove(ref(rtdb, `users/${user.uid}/addresses/${id}`));
     }
@@ -369,7 +370,7 @@ const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ user, logout }) =
                       </div>
                     ) : (
                       <div className="text-center py-12">
-                        <p className="text-sm text-[#757575] font-medium italic mb-6">You haven't placed any orders yet.</p>
+                        <p className="text-sm text-[#757575] font-medium italic mb-6">You haven&apos;t placed any orders yet.</p>
                         <Link href="/shop" className="inline-block px-8 py-3 bg-[#F85606] text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-orange-100">Start Shopping</Link>
                       </div>
                     )}
@@ -556,7 +557,7 @@ const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ user, logout }) =
                     <Star size={40} fill="currentColor" />
                   </div>
                   <h3 className="text-lg font-black text-[#212121] uppercase tracking-tight mb-2">No Reviews Yet</h3>
-                  <p className="text-[#757575] text-sm max-w-xs mx-auto leading-relaxed">You haven't reviewed any products yet. Share your feedback on the products you've purchased!</p>
+                  <p className="text-[#757575] text-sm max-w-xs mx-auto leading-relaxed">You haven&apos;t reviewed any products yet. Share your feedback on the products you&apos;ve purchased!</p>
                   <Link href="/dashboard" className="inline-block mt-8 px-8 py-3 bg-[#F85606] text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-[#E04D05] transition-all">Go to Orders</Link>
                 </div>
               </div>

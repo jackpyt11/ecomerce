@@ -21,13 +21,13 @@ export default function DashboardOverview() {
     const unsubscribeOrders = onValue(ordersRef, (snapshot) => {
       if (snapshot.exists()) {
         const data = snapshot.val();
-        const orders = Object.values(data);
-        const totalSales = orders.reduce((acc: number, order: any) => acc + (order.totalPrice || 0), 0);
+        const orders = Object.values(data) as { totalPrice?: number; phone?: string }[];
+        const totalSales = orders.reduce((acc: number, order) => acc + (order.totalPrice || 0), 0);
         setStats(prev => ({
           ...prev,
           totalOrders: orders.length,
           totalSales: totalSales,
-          totalCustomers: new Set(orders.map((o: any) => o.phone)).size
+          totalCustomers: new Set(orders.map((o) => o.phone).filter(Boolean)).size
         }));
       }
     });
@@ -59,7 +59,7 @@ export default function DashboardOverview() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-black text-[#212121] uppercase tracking-tight">Dashboard Overview</h1>
-        <p className="text-[#757575] text-sm mt-1">Welcome back! Here's what's happening with your store today.</p>
+        <p className="text-[#757575] text-sm mt-1">Welcome back! Here&apos;s what&apos;s happening with your store today.</p>
       </div>
 
       {/* Stats Grid */}

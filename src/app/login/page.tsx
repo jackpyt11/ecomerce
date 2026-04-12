@@ -42,8 +42,9 @@ export default function LoginPage() {
 
       await signInWithEmailAndPassword(auth, loginEmail, password);
       router.push("/dashboard");
-    } catch (err: any) {
-      if (err.message === "Mobile number not registered.") {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "";
+      if (message === "Mobile number not registered.") {
         setError("এই মোবাইল নম্বরটি দিয়ে কোনো অ্যাকাউন্ট খোলা হয়নি।");
       } else {
         setError("ইমেইল/মোবাইল অথবা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।");
@@ -104,7 +105,7 @@ export default function LoginPage() {
               )}
 
               <div className="text-right">
-                <Link href="/forgot-password" size="sm" className="text-sm font-medium text-gray-900 hover:underline">
+                <Link href="/forgot-password" className="text-sm font-medium text-gray-900 hover:underline">
                   Forgot Password?
                 </Link>
               </div>

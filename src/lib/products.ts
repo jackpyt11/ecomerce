@@ -94,7 +94,12 @@ export async function getProducts(): Promise<Product[]> {
       const data = snapshot.val();
       const products: Product[] = Object.keys(data).map(key => ({
         id: key,
-        ...data[key]
+        ...data[key],
+        images: Array.isArray(data[key]?.images)
+          ? data[key].images
+          : data[key]?.image
+            ? [data[key].image]
+            : []
       }));
       return products;
     }
@@ -112,7 +117,16 @@ export async function getProduct(id: string): Promise<Product | null> {
     const snapshot = await get(child(dbRef, `products/${id}`));
     
     if (snapshot.exists()) {
-      return { id: snapshot.key, ...snapshot.val() } as Product;
+      const val = snapshot.val();
+      return {
+        id: snapshot.key,
+        ...val,
+        images: Array.isArray(val?.images)
+          ? val.images
+          : val?.image
+            ? [val.image]
+            : []
+      } as Product;
     }
 
     // Fallback to mock data search

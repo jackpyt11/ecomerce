@@ -110,7 +110,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
                   </div>
                   <div>
                     <h3 className="text-sm font-black text-[#212121] uppercase tracking-widest">Your cart is empty</h3>
-                    <p className="text-[11px] text-[#757575] font-medium mt-1">Looks like you haven't added anything yet.</p>
+                  <p className="text-[11px] text-[#757575] font-medium mt-1">Looks like you haven&apos;t added anything yet.</p>
                   </div>
                   <button 
                     onClick={onClose}

@@ -51,7 +51,7 @@ export default function RegisterPage() {
       });
 
       router.push("/dashboard");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setError("Registration failed. Please check your details and try again.");
       console.error(err);
     } finally {

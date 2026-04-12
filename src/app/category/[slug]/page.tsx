@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useParams } from "next/navigation";
 import { getProducts } from "@/lib/products";
 import { Product } from "@/types";
@@ -8,13 +8,12 @@ import ProductCard from "@/components/ProductCard";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileNavbar from "@/components/MobileNavbar";
-import { Filter, ChevronDown, SortAsc, SortDesc } from "lucide-react";
+import { Filter, ChevronDown } from "lucide-react";
 
 export default function CategoryPage() {
   const params = useParams();
   const slug = params.slug as string;
   const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [sortBy, setSortBy] = useState("default");
   const [priceRange, setPriceRange] = useState({ min: 0, max: 10000 });
@@ -34,14 +33,13 @@ export default function CategoryPage() {
         p.category.toLowerCase().includes(slug.toLowerCase().replace(/-/g, " "))
       );
       setAllProducts(filtered);
-      setProducts(filtered);
       setLoading(false);
     };
 
     fetchProducts();
   }, [slug]);
 
-  useEffect(() => {
+  const products = useMemo(() => {
     let result = [...allProducts];
 
     // Filter by Price
@@ -58,11 +56,11 @@ export default function CategoryPage() {
     } else if (sortBy === "high-low") {
       result.sort((a, b) => b.price - a.price);
     } else if (sortBy === "newest") {
-      result.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      result.sort((a, b) => (b.id > a.id ? 1 : -1));
     }
 
-    setProducts(result);
-  }, [sortBy, priceRange, selectedSize, allProducts]);
+    return result;
+  }, [allProducts, priceRange, selectedSize, sortBy]);
 
   return (
     <main className="min-h-screen bg-[#F5F5F5] pb-20 lg:pb-0">
@@ -163,7 +161,7 @@ export default function CategoryPage() {
                   <Filter size={32} className="text-gray-300" />
                 </div>
                 <h3 className="text-sm font-black uppercase tracking-widest text-[#212121]">No products found</h3>
-                <p className="text-xs text-gray-400 font-medium mt-1">Try adjusting your filters to find what you're looking for.</p>
+                <p className="text-xs text-gray-400 font-medium mt-1">Try adjusting your filters to find what you&apos;re looking for.</p>
                 <button 
                   onClick={() => {
                     setPriceRange({ min: 0, max: 10000 });

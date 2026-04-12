@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ref, onValue, update, remove } from "firebase/database";
+import { ref, onValue, update } from "firebase/database";
 import { rtdb } from "@/lib/firebase";
 import { 
   Users, 
@@ -12,13 +12,25 @@ import {
   Phone, 
   Mail, 
   MapPin, 
-  ChevronRight,
   X,
   Loader2,
-  Package,
-  Calendar
+  Package
 } from "lucide-react";
-import Image from "next/image";
+
+interface CustomerOrder {
+  id: string;
+  totalPrice?: number;
+  timestamp?: number;
+  status?: string;
+}
+
+interface CustomerAddress {
+  label?: string;
+  name?: string;
+  phone?: string;
+  address?: string;
+  isDefault?: boolean;
+}
 
 interface Customer {
   id: string;
@@ -29,8 +41,8 @@ interface Customer {
   totalSpent: number;
   status: "active" | "blocked";
   lastOrderDate?: number;
-  addresses?: any[];
-  orders?: any[];
+  addresses?: CustomerAddress[];
+  orders?: CustomerOrder[];
 }
 
 export default function CustomersManagement() {
@@ -47,7 +59,12 @@ export default function CustomersManagement() {
         const customerList = Object.keys(usersData).map(uid => {
           const userData = usersData[uid];
           const profile = userData.profile || {};
-          const orders = userData.orders ? Object.values(userData.orders) : [];
+          const orders = userData.orders
+            ? (Object.keys(userData.orders).map((orderId) => ({
+                id: orderId,
+                ...(userData.orders[orderId] as Omit<CustomerOrder, "id">),
+              })) as CustomerOrder[])
+            : [];
           
           return {
             id: uid,
@@ -56,10 +73,10 @@ export default function CustomersManagement() {
             phone: profile.phone || "N/A",
             status: profile.status || "active",
             totalOrders: orders.length,
-            totalSpent: orders.reduce((sum: number, order: any) => sum + (order.totalPrice || 0), 0),
-            lastOrderDate: orders.length > 0 ? Math.max(...orders.map((o: any) => o.timestamp || 0)) : undefined,
-            addresses: userData.addresses ? Object.values(userData.addresses) : [],
-            orders: orders.sort((a: any, b: any) => (b.timestamp || 0) - (a.timestamp || 0))
+            totalSpent: orders.reduce((sum: number, order) => sum + (order.totalPrice || 0), 0),
+            lastOrderDate: orders.length > 0 ? Math.max(...orders.map((o) => o.timestamp || 0)) : undefined,
+            addresses: userData.addresses ? (Object.values(userData.addresses) as CustomerAddress[]) : [],
+            orders: orders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
           };
         });
         setCustomers(customerList);
@@ -275,7 +292,7 @@ export default function CustomersManagement() {
                             </div>
                             <div>
                               <p className="text-xs font-black text-[#212121] uppercase tracking-tight">Order #{order.id.slice(-8).toUpperCase()}</p>
-                              <p className="text-[9px] text-[#757575] font-bold">{new Date(order.timestamp).toLocaleDateString()}</p>
+                              <p className="text-[9px] text-[#757575] font-bold">{new Date(order.timestamp || 0).toLocaleDateString()}</p>
                             </div>
                           </div>
                           <div className="text-right">

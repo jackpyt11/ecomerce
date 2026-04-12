@@ -18,9 +18,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   
   const isInnerwear = product.category?.toLowerCase().includes('innerwear') || 
                      product.category?.toLowerCase().includes('essential');
+  const isInStock = product.inStock !== false;
 
   const handleAddToCart = () => {
-    addToCart(product, 1);
+    const defaultVariant =
+      (product.variantOptions && product.variantOptions.length > 0 ? product.variantOptions[0] : undefined) ||
+      (product.sizes && product.sizes.length > 0 ? product.sizes[0] : undefined);
+    addToCart(product, 1, defaultVariant);
   };
 
   return (
@@ -117,7 +121,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </Link>
         <button 
           onClick={handleAddToCart}
-          className="flex items-center justify-center gap-2 bg-white border border-[#F85606] text-[#F85606] py-1.5 rounded-md text-[11px] font-bold hover:bg-orange-50 transition-all active:scale-95 uppercase tracking-wider"
+          disabled={!isInStock}
+          className="flex items-center justify-center gap-2 bg-white border border-[#F85606] text-[#F85606] py-1.5 rounded-md text-[11px] font-bold hover:bg-orange-50 transition-all active:scale-95 uppercase tracking-wider disabled:opacity-50 disabled:hover:bg-white"
         >
           <ShoppingBag size={14} />
           Add to Cart

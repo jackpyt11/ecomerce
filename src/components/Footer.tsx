@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Truck, ShieldCheck, RotateCcw, Headphones, MapPin, Phone, Mail, MessageCircle } from "lucide-react";
-import Image from "next/image";
+import { MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 import { ref, onValue } from "firebase/database";
 import { rtdb } from "@/lib/firebase";
 
@@ -30,81 +29,31 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="w-full mt-12">
-      {/* 1. Trust Badges Section */}
-      <div className="bg-white border-y border-gray-100 py-10">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="flex items-center gap-4 group">
-            <div className="p-3 bg-orange-50 rounded-2xl group-hover:bg-[#F85606] group-hover:text-white transition-all duration-300">
-              <Truck size={32} className="text-[#F85606] group-hover:text-white" />
-            </div>
-            <div>
-              <h4 className="text-sm font-black text-gray-900 uppercase leading-tight">Fast Delivery</h4>
-              <p className="text-[11px] text-gray-500 font-medium">সারা দেশে দ্রুত ডেলিভারি</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4 group">
-            <div className="p-3 bg-orange-50 rounded-2xl group-hover:bg-[#F85606] group-hover:text-white transition-all duration-300">
-              <ShieldCheck size={32} className="text-[#F85606] group-hover:text-white" />
-            </div>
-            <div>
-              <h4 className="text-sm font-black text-gray-900 uppercase leading-tight">Cash On Delivery</h4>
-              <p className="text-[11px] text-gray-500 font-medium">পণ্য হাতে পেয়ে টাকা পরিশোধ</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4 group">
-            <div className="p-3 bg-orange-50 rounded-2xl group-hover:bg-[#F85606] group-hover:text-white transition-all duration-300">
-              <RotateCcw size={32} className="text-[#F85606] group-hover:text-white" />
-            </div>
-            <div>
-              <h4 className="text-sm font-black text-gray-900 uppercase leading-tight">Easy Return</h4>
-              <p className="text-[11px] text-gray-500 font-medium">সহজ রিটার্ন পলিসি</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4 group">
-            <div className="p-3 bg-orange-50 rounded-2xl group-hover:bg-[#F85606] group-hover:text-white transition-all duration-300">
-              <Headphones size={32} className="text-[#F85606] group-hover:text-white" />
-            </div>
-            <div>
-              <h4 className="text-sm font-black text-gray-900 uppercase leading-tight">24/7 Support</h4>
-              <p className="text-[11px] text-gray-500 font-medium">যেকোনো প্রয়োজনে কল করুন</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Main Footer Section (Daraz Orange) */}
-      <div className="bg-[#F85606] text-white py-16 pb-24 md:pb-16">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="w-full bg-[#0A0F1C] text-white mt-12">
+      <div className="max-w-7xl mx-auto px-4 py-14 pb-24 md:pb-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           
           {/* Brand & Address */}
           <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative">
-                <div className="w-10 h-10 bg-white/10 rounded-xl rotate-12 absolute inset-0 group-hover:rotate-45 transition-all blur-[1px]"></div>
-                <div className="w-10 h-10 bg-gradient-to-br from-white to-gray-200 rounded-xl flex items-center justify-center text-[#F85606] shadow-xl relative z-10 border border-white/40 overflow-hidden">
-                  <span className="text-xl font-black italic tracking-tighter">J</span>
-                </div>
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center font-black text-[#1B63D1]">
+                N
               </div>
-              <div className="flex flex-col items-start leading-none ml-1">
-                <span className="text-white text-2xl font-black tracking-tighter uppercase">JONONI</span>
-                <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="text-white text-[10px] font-black tracking-[0.5em] uppercase opacity-80">MART</span>
-                  <div className="w-1 h-1 bg-white rounded-full animate-bounce"></div>
-                </div>
+              <div className="leading-none">
+                <p className="text-2xl font-black tracking-tight">NokshaBari</p>
+                <p className="text-[10px] font-bold text-white/70 tracking-widest uppercase">ঐতিহ্য ও শিল্পের ঘর</p>
               </div>
             </Link>
-            <ul className="space-y-4 text-xs font-medium text-white/80">
+            <ul className="space-y-4 text-xs font-medium text-white/75">
               <li className="flex items-start gap-3">
-                <MapPin size={18} className="text-white shrink-0" />
+                <MapPin size={18} className="text-white/80 shrink-0" />
                 <span>Address: {settings.address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone size={18} className="text-white shrink-0" />
+                <Phone size={18} className="text-white/80 shrink-0" />
                 <span>Hotline: {settings.phone}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail size={18} className="text-white shrink-0" />
+                <Mail size={18} className="text-white/80 shrink-0" />
                 <span>E-mail: {settings.email}</span>
               </li>
             </ul>
@@ -112,44 +61,44 @@ const Footer = () => {
 
           {/* Pages */}
           <div className="space-y-6">
-            <h3 className="text-lg font-black uppercase tracking-tighter border-l-4 border-white pl-3">Pages</h3>
-            <ul className="space-y-3 text-xs font-medium text-white/80">
-              <li><Link href="/about" className="hover:text-white transition-colors underline-offset-4 hover:underline">About us</Link></li>
-              <li><Link href="/privacy" className="hover:text-white transition-colors underline-offset-4 hover:underline">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="hover:text-white transition-colors underline-offset-4 hover:underline">Terms and Condition</Link></li>
+            <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/90">Pages</h3>
+            <ul className="space-y-3 text-xs font-medium text-white/75">
+              <li><Link href="/category" className="hover:text-white transition-colors">Shop</Link></li>
+              <li><Link href="/dashboard" className="hover:text-white transition-colors">My Account</Link></li>
+              <li><Link href="/cart" className="hover:text-white transition-colors">Cart</Link></li>
             </ul>
           </div>
 
           {/* Partners */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h3 className="text-lg font-black uppercase tracking-tighter border-l-4 border-white pl-3">Payment Partner</h3>
+              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/90">Payment</h3>
               <div className="flex flex-wrap gap-2">
-                <div className="bg-white px-2 py-1 rounded h-8 flex items-center justify-center">
-                  <span className="text-[8px] font-black text-blue-900">VISA</span>
+                <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-xl h-9 flex items-center justify-center">
+                  <span className="text-[9px] font-black text-white/90">VISA</span>
                 </div>
-                <div className="bg-white px-2 py-1 rounded h-8 flex items-center justify-center">
-                  <span className="text-[8px] font-black text-red-600">Mastercard</span>
+                <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-xl h-9 flex items-center justify-center">
+                  <span className="text-[9px] font-black text-white/90">Mastercard</span>
                 </div>
-                <div className="bg-white px-2 py-1 rounded h-8 flex items-center justify-center">
-                  <span className="text-[8px] font-black text-pink-500">bKash</span>
+                <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-xl h-9 flex items-center justify-center">
+                  <span className="text-[9px] font-black text-white/90">bKash</span>
                 </div>
-                <div className="bg-white px-2 py-1 rounded h-8 flex items-center justify-center">
-                  <span className="text-[8px] font-black text-orange-500">Nagad</span>
+                <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-xl h-9 flex items-center justify-center">
+                  <span className="text-[9px] font-black text-white/90">Nagad</span>
                 </div>
               </div>
             </div>
             <div className="space-y-4">
-              <h3 className="text-lg font-black uppercase tracking-tighter border-l-4 border-white pl-3">Delivery Partner</h3>
+              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/90">Delivery</h3>
               <div className="flex flex-wrap gap-2">
-                <div className="bg-white px-3 py-1 rounded h-8 flex items-center justify-center">
-                  <span className="text-[8px] font-black text-red-600">REDX</span>
+                <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-xl h-9 flex items-center justify-center">
+                  <span className="text-[9px] font-black text-white/90">REDX</span>
                 </div>
-                <div className="bg-white px-3 py-1 rounded h-8 flex items-center justify-center">
-                  <span className="text-[8px] font-black text-blue-600">Pathao</span>
+                <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-xl h-9 flex items-center justify-center">
+                  <span className="text-[9px] font-black text-white/90">Pathao</span>
                 </div>
-                <div className="bg-white px-3 py-1 rounded h-8 flex items-center justify-center text-green-700">
-                  <span className="text-[8px] font-black">Steadfast</span>
+                <div className="bg-white/5 border border-white/10 px-3 py-2 rounded-xl h-9 flex items-center justify-center">
+                  <span className="text-[9px] font-black text-white/90">Steadfast</span>
                 </div>
               </div>
             </div>
@@ -158,23 +107,18 @@ const Footer = () => {
           {/* Live Chat & Social */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h3 className="text-lg font-black uppercase tracking-tighter border-l-4 border-white pl-3">Live Chat</h3>
+              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/90">Support</h3>
               <Link 
                 href={`https://wa.me/${settings.whatsapp.replace(/\+/g, '')}`} 
                 target="_blank"
-                className="inline-flex items-center gap-2 bg-white text-black px-4 py-2 rounded shadow-lg hover:bg-gray-100 transition-all group"
+                className="inline-flex items-center gap-2 bg-[#1B63D1] text-white px-4 py-3 rounded-xl hover:bg-[#215fbe] transition-colors font-black text-[11px] uppercase tracking-widest"
               >
-                <div className="bg-green-500 p-1 rounded-full text-white">
-                  <MessageCircle size={20} />
-                </div>
-                <div className="flex flex-col items-start leading-none">
-                  <span className="text-[10px] font-bold text-gray-500">Whatsapp</span>
-                  <span className="text-[8px] font-black">click to chat</span>
-                </div>
+                <MessageCircle size={18} />
+                WhatsApp
               </Link>
             </div>
             <div className="space-y-4">
-              <h3 className="text-lg font-black uppercase tracking-tighter border-l-4 border-white pl-3">Follow Us</h3>
+              <h3 className="text-sm font-black uppercase tracking-[0.2em] text-white/90">Follow</h3>
               <div className="flex gap-4">
                 <Link href={settings.facebook} className="text-white hover:scale-110 transition-transform">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
@@ -192,12 +136,12 @@ const Footer = () => {
               </div>
             </div>
           </div>
-        </div>
+      </div>
 
-        {/* 3. Bottom Copyright Section */}
-        <div className="max-w-7xl mx-auto px-4 mt-16 pt-8 border-t border-white/20 text-center">
-          <p className="text-[10px] md:text-xs text-white/70 font-medium">
-            © 2018-2026 All Rights Reserved. Design & Develop by <span className="text-white font-bold underline underline-offset-4">Jononi Computer & IT Solution</span>
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 py-6 text-center">
+          <p className="text-[10px] md:text-xs text-white/60 font-medium">
+            © 2026 NokshaBari. All Rights Reserved.
           </p>
         </div>
       </div>

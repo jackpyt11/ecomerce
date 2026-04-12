@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { ref, onValue, update, remove } from "firebase/database";
 import { rtdb } from "@/lib/firebase";
-import { Search, Eye, Trash2, CheckCircle, Truck, XCircle, Loader2, Phone, MapPin, Clock } from "lucide-react";
+import { Search, Eye, Trash2, CheckCircle, Truck, XCircle, Loader2, Phone, MapPin, Clock, Package } from "lucide-react";
 
 interface Order {
   id: string;
@@ -12,7 +12,7 @@ interface Order {
   address: string;
   totalPrice: number;
   status: string;
-  timestamp: any;
+  timestamp: number;
   userId?: string;
   items?: {
     productId: string;

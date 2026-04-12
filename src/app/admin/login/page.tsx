@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push("/admin/dashboard");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setError("Invalid email or password. Please try again.");
       console.error(err);
     } finally {

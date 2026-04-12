@@ -44,7 +44,7 @@ function SearchContent() {
         <div className="flex items-center gap-3 mb-8 border-b-2 border-accent-orange pb-3">
           <SearchIcon className="text-accent-orange" size={24} />
           <h1 className="text-xl md:text-2xl font-black uppercase tracking-tight">
-            Search Results for: <span className="text-accent-orange">"{query}"</span>
+            Search Results for: <span className="text-accent-orange">&quot;{query}&quot;</span>
           </h1>
         </div>
 

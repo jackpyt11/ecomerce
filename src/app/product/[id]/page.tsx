@@ -5,7 +5,6 @@ import { ChevronLeft, Star, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 import { getProduct } from "@/lib/products";
 import Header from "@/components/Header";
 import MobileNavbar from "@/components/MobileNavbar";
-import QuickOrderForm from "@/components/QuickOrderForm";
 import ProductActions from "@/components/ProductActions";
 import Footer from "@/components/Footer";
 import { cn } from "@/lib/utils";
@@ -123,6 +122,20 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </span>
               )}
             </div>
+
+            {product.highlights && product.highlights.length > 0 && (
+              <div className="bg-orange-50/60 border border-orange-100 rounded-xl p-5 space-y-3">
+                <h4 className="text-[11px] font-black text-[#212121] uppercase tracking-[0.2em]">Key Highlights</h4>
+                <ul className="space-y-2">
+                  {product.highlights.slice(0, 5).map((point: string, idx: number) => (
+                    <li key={idx} className="flex items-start gap-2 text-sm text-gray-700 font-medium leading-relaxed">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#F85606] flex-shrink-0"></span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <p className="text-gray-500 text-sm leading-relaxed font-medium">
               {product.description}

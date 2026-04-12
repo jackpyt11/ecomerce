@@ -27,11 +27,38 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+interface OrderItem {
+  productId: string;
+  productName: string;
+  price: number;
+  quantity?: number;
+  variant?: string;
+  image?: string;
+}
+
+interface OrderData {
+  id: string;
+  customerName: string;
+  phone: string;
+  address: string;
+  totalPrice: number;
+  status: "pending" | "processing" | "shipped" | "delivered" | "cancelled";
+  timestamp: number;
+  userEmail?: string;
+  items?: OrderItem[];
+  productDetails?: {
+    productId: string;
+    productName: string;
+    price: number;
+    variant?: string;
+  };
+}
+
 export default function OrderDetailPage({ params }: PageProps) {
   const { id } = use(params);
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
-  const [order, setOrder] = useState<any>(null);
+  const [order, setOrder] = useState<OrderData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -48,7 +75,7 @@ export default function OrderDetailPage({ params }: PageProps) {
           const data = snapshot.val();
           // Check if the order belongs to this user
           if (data.userEmail === user.email || data.phone === user.phoneNumber) {
-            setOrder({ id, ...data });
+            setOrder({ id, ...data } as OrderData);
           } else {
             // If not authorized to view this order
             setOrder(null);
@@ -198,7 +225,7 @@ export default function OrderDetailPage({ params }: PageProps) {
                 <h2 className="text-sm font-black text-[#212121] uppercase tracking-widest">Order Items</h2>
               </div>
               <div className="divide-y divide-gray-50">
-                {order.items ? order.items.map((item: any, idx: number) => (
+                {order.items ? order.items.map((item, idx: number) => (
                   <div key={idx} className="p-6 flex items-center gap-4">
                     <div className="relative w-16 h-16 bg-gray-50 rounded-lg overflow-hidden border border-gray-100 flex-shrink-0">
                       {item.image ? (

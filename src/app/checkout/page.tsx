@@ -22,6 +22,7 @@ export default function CheckoutPage() {
     phone: "",
     address: "",
   });
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "bkash" | "nagad">("cod");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [orderId, setOrderId] = useState("");
@@ -51,6 +52,7 @@ export default function CheckoutPage() {
           variant: cart[0].variant
         },
         totalPrice: totalPrice,
+        paymentMethod: paymentMethod,
         status: "pending",
         timestamp: Date.now(),
         userEmail: user?.email || "",
@@ -201,17 +203,77 @@ export default function CheckoutPage() {
                 <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500">
                   <CreditCard size={20} />
                 </div>
-                <h2 className="text-lg font-black uppercase tracking-widest">Payment Method</h2>
+                <h2 className="text-lg font-black uppercase tracking-widest text-[#212121]">পেমেন্ট পদ্ধতি</h2>
               </div>
-              <div className="p-4 bg-blue-50 border border-blue-100 rounded-2xl flex items-center gap-4">
-                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-blue-500 shadow-sm">
-                  <CheckCircle2 size={20} />
+              
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {/* Cash on Delivery */}
+                <div 
+                  onClick={() => setPaymentMethod("cod")}
+                  className={`p-4 border rounded-2xl cursor-pointer transition-all flex flex-col items-center gap-2 ${
+                    paymentMethod === "cod" ? "bg-blue-50 border-blue-500 shadow-md" : "bg-white border-gray-100 hover:border-blue-200"
+                  }`}
+                >
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                    paymentMethod === "cod" ? "bg-blue-500 text-white" : "bg-gray-50 text-gray-400"
+                  }`}>
+                    <Truck size={20} />
+                  </div>
+                  <div className="text-center">
+                    <p className={`text-xs font-black uppercase tracking-tight ${paymentMethod === "cod" ? "text-blue-900" : "text-gray-900"}`}>Cash on Delivery</p>
+                    <p className="text-[9px] font-bold text-gray-500 uppercase">পণ্য হাতে পেয়ে টাকা দিন</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm font-black text-blue-900 uppercase tracking-tight">Cash on Delivery</p>
-                  <p className="text-[10px] text-blue-700 font-bold uppercase">পণ্য হাতে পেয়ে টাকা পরিশোধ করুন</p>
-                </div>
+
+                {/* bKash */}
+                 <div 
+                   onClick={() => setPaymentMethod("bkash")}
+                   className={`p-4 border rounded-2xl cursor-pointer transition-all flex flex-col items-center gap-2 ${
+                     paymentMethod === "bkash" ? "bg-[#e2136e]/5 border-[#e2136e] shadow-md" : "bg-white border-gray-100 hover:border-[#e2136e]/20"
+                   }`}
+                 >
+                   <div className={`w-10 h-10 rounded-full flex items-center justify-center font-black text-xs ${
+                     paymentMethod === "bkash" ? "bg-[#e2136e] text-white" : "bg-gray-50 text-[#e2136e]"
+                   }`}>
+                     bK
+                   </div>
+                   <div className="text-center">
+                     <p className={`text-xs font-black uppercase tracking-tight ${paymentMethod === "bkash" ? "text-[#e2136e]" : "text-gray-900"}`}>bKash</p>
+                     <p className="text-[9px] font-bold text-gray-500 uppercase">বিকাশ পেমেন্ট</p>
+                   </div>
+                 </div>
+
+                 {/* Nagad */}
+                 <div 
+                   onClick={() => setPaymentMethod("nagad")}
+                   className={`p-4 border rounded-2xl cursor-pointer transition-all flex flex-col items-center gap-2 ${
+                     paymentMethod === "nagad" ? "bg-[#ed1c24]/5 border-[#ed1c24] shadow-md" : "bg-white border-gray-100 hover:border-[#ed1c24]/20"
+                   }`}
+                 >
+                   <div className={`w-10 h-10 rounded-full flex items-center justify-center font-black text-xs ${
+                     paymentMethod === "nagad" ? "bg-[#ed1c24] text-white" : "bg-gray-50 text-[#ed1c24]"
+                   }`}>
+                     NG
+                   </div>
+                   <div className="text-center">
+                     <p className={`text-xs font-black uppercase tracking-tight ${paymentMethod === "nagad" ? "text-[#ed1c24]" : "text-gray-900"}`}>Nagad</p>
+                     <p className="text-[9px] font-bold text-gray-500 uppercase">নগদ পেমেন্ট</p>
+                   </div>
+                 </div>
               </div>
+
+              {/* Payment Instructions for bKash/Nagad */}
+              {paymentMethod !== "cod" && (
+                <div className="mt-6 p-4 bg-gray-50 border border-dashed border-gray-200 rounded-2xl">
+                  <p className="text-xs font-black text-gray-900 uppercase tracking-widest mb-2">পেমেন্ট করার নিয়ম:</p>
+                  <ol className="text-[11px] text-gray-600 font-bold space-y-2 list-decimal ml-4">
+                    <li>আমাদের পার্সোনাল নাম্বারে (01XXXXXXXXX) <span className="text-gray-900">Send Money</span> করুন।</li>
+                    <li>অর্ডারের টোটাল এমাউন্ট ৳{totalPrice} পাঠাবেন।</li>
+                    <li>টাকা পাঠানোর পর ট্রানজাকশন আইডিটি (Transaction ID) নোট করে রাখুন।</li>
+                    <li>অর্ডার কনফার্ম করার পর আমরা কল করে আপনার পেমেন্ট ভেরিফাই করবো।</li>
+                  </ol>
+                </div>
+              )}
             </div>
           </div>
 

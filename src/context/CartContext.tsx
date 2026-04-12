@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { Product } from "@/types";
 
 interface CartItem {
   id: string;
@@ -13,7 +14,7 @@ interface CartItem {
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: any, quantity: number, variant?: string) => void;
+  addToCart: (product: Product, quantity: number, variant?: string) => void;
   removeFromCart: (productId: string, variant?: string) => void;
   updateQuantity: (productId: string, quantity: number, variant?: string) => void;
   clearCart: () => void;
@@ -26,27 +27,25 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
-
-  // Load cart from localStorage on mount
-  useEffect(() => {
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (typeof window === "undefined") return [];
     const savedCart = localStorage.getItem("jononi-mart-cart");
-    if (savedCart) {
-      try {
-        setCart(JSON.parse(savedCart));
-      } catch (error) {
-        console.error("Failed to parse cart from localStorage", error);
-      }
+    if (!savedCart) return [];
+    try {
+      return JSON.parse(savedCart) as CartItem[];
+    } catch {
+      return [];
     }
-  }, []);
+  });
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
 
   // Save cart to localStorage on changes
   useEffect(() => {
+    if (typeof window === "undefined") return;
     localStorage.setItem("jononi-mart-cart", JSON.stringify(cart));
   }, [cart]);
 
-  const addToCart = (product: any, quantity: number, variant?: string) => {
+  const addToCart = (product: Product, quantity: number, variant?: string) => {
     setCart((prevCart) => {
       const existingItem = prevCart.find((item) => item.id === product.id && item.variant === variant);
       if (existingItem) {
@@ -63,7 +62,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           name: product.name,
           price: product.price,
           quantity: quantity,
-          image: product.image || product.images?.[0] || "",
+          image: product.image || "",
           variant: variant,
         },
       ];

@@ -10,10 +10,10 @@ import { useAuth } from "@/context/AuthContext";
 
 interface QuickOrderFormProps {
   product: Product;
-  selectedSize?: string;
+  selectedVariant?: string;
 }
 
-const QuickOrderForm: React.FC<QuickOrderFormProps> = ({ product, selectedSize }) => {
+const QuickOrderForm: React.FC<QuickOrderFormProps> = ({ product, selectedVariant }) => {
   const { user } = useAuth();
   const [formData, setFormData] = useState({
     name: "",
@@ -37,13 +37,13 @@ const QuickOrderForm: React.FC<QuickOrderFormProps> = ({ product, selectedSize }
           productName: product.name,
           price: product.price,
           quantity: 1,
-          variant: selectedSize
+          variant: selectedVariant
         }],
         productDetails: {
           productId: product.id,
           productName: product.name,
           price: product.price,
-          variant: selectedSize
+          variant: selectedVariant
         },
         totalPrice: product.price,
         status: "pending",
